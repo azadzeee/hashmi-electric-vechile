@@ -1,24 +1,602 @@
-.slider,
-#slideImages,
-.card img {
-    background: #000 !important;
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hashmi's Electric Vechile</title>
+
+<style>
+*{
+box-sizing:border-box;
 }
 
-.slider img,
-.card img {
-    object-fit: contain;
+html{
+scroll-behavior:smooth;
 }
 
-.card,
-.card-content {
-    background: #101010;
-    color: #fff;
+body{
+margin:0;
+background:#080808;
+color:#eeeeee;
+font:16px Arial,sans-serif;
 }
 
-.card h3 {
-    color: #d4af37;
+a{
+color:inherit;
+text-decoration:none;
 }
 
-.card p {
-    color: #ccc;
+header,footer,section{
+padding:35px 5%;
+text-align:center;
 }
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+padding:20px 5%;
+border-bottom:1px solid #b99a60;
+}
+
+nav strong,h1,h2,h3{
+color:#dfc38a;
+font-family:Georgia,serif;
+}
+
+h1{
+font-size:clamp(36px,7vw,85px);
+margin:15px 0;
+}
+
+h2{
+font-size:36px;
+}
+
+p{
+line-height:1.7;
+color:#bbbbbb;
+}
+
+.btn,button{
+display:inline-block;
+background:#dfc38a;
+color:#111111;
+padding:13px 20px;
+border:0;
+border-radius:5px;
+margin:5px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.wa{
+background:#168653;
+color:white;
+}
+
+.slider{
+position:relative;
+background:#000000;
+min-height:240px;
+aspect-ratio:16/7;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+
+.slider img{
+width:100%;
+height:100%;
+position:absolute;
+inset:0;
+object-fit:contain;
+}
+
+.controls{
+position:absolute;
+bottom:8px;
+right:10px;
+z-index:2;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+max-width:1200px;
+margin:auto;
+}
+
+.card{
+background:#111111;
+border:1px solid #59492c;
+border-radius:12px;
+padding:18px;
+}
+
+.card img{
+width:100%;
+aspect-ratio:16/10;
+object-fit:contain;
+background:#000000;
+}
+
+.swatch{
+width:65px;
+height:65px;
+border-radius:50%;
+margin:auto;
+border:1px solid #777777;
+}
+
+form{
+max-width:650px;
+margin:auto;
+text-align:left;
+}
+
+label{
+display:block;
+margin-top:15px;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+margin:8px 0;
+background:#171717;
+color:white;
+border:1px solid #777777;
+border-radius:5px;
+font:inherit;
+}
+
+iframe{
+width:100%;
+height:320px;
+border:0;
+}
+
+.float{
+position:fixed;
+bottom:15px;
+right:15px;
+z-index:5;
+}
+
+.note{
+font-size:12px;
+color:#aaaaaa;
+}
+
+footer{
+border-top:1px solid #b99a60;
+padding-bottom:85px;
+}
+
+[hidden]{
+display:none!important;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<strong>HASHMI'S ELECTRIC VECHILE</strong>
+
+<div>
+<a href="#collection">Collection</a> ·
+<a href="#enquiry">Enquiry</a> ·
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<div class="slider" id="slider">
+
+<p id="status">
+Premium electric scooty collection<br>
+Contact us for showroom photographs.
+</p>
+
+<img id="heroPhoto" alt="Electric scooty" hidden>
+
+<div class="controls" id="controls" hidden>
+
+<button id="prev">❮</button>
+<span id="count"></span>
+<button id="next">❯</button>
+<button id="pause">Ⅱ</button>
+
+</div>
+</div>
+
+<header>
+
+<small>PREMIUM ELECTRIC MOBILITY</small>
+
+<h1>Hashmi's Electric Vechile</h1>
+
+<p>Ride Electric. Live Different.</p>
+
+<a class="btn" href="#collection">
+EXPLORE COLLECTION
+</a>
+
+<a class="btn wa" href="https://wa.me/917017190386">
+WHATSAPP
+</a>
+
+</header>
+
+<section id="collection">
+
+<h2>Electric Scooty Collection</h2>
+
+<div class="grid" id="gallery"></div>
+
+<p class="note" id="galleryNote">
+Showroom photographs will appear here when uploaded.
+</p>
+
+<h2>Find Your Perfect Colour</h2>
+
+<p>
+Choose your preferred colour.
+Confirm availability with our showroom.
+</p>
+
+<div class="grid" id="colours"></div>
+
+</section>
+
+<section>
+
+<h2>Experience Electric Mobility</h2>
+
+<div class="grid">
+
+<article class="card">
+<h3>Electric Efficiency</h3>
+<p>
+Explore potential savings on daily travel.
+</p>
+</article>
+
+<article class="card">
+<h3>Convenient Charging</h3>
+<p>
+Ask about battery and compatible charging options.
+</p>
+</article>
+
+<article class="card">
+<h3>Everyday Comfort</h3>
+<p>
+Compare seating, storage and riding comfort.
+</p>
+</article>
+
+</div>
+
+</section>
+
+<section id="enquiry">
+
+<h2>Book Your Enquiry</h2>
+
+<form id="form">
+
+<label for="name">Full name</label>
+<input id="name" required>
+
+<label for="phone">Mobile number</label>
+<input id="phone" type="tel" required>
+
+<label for="colour">Preferred colour</label>
+<select id="colour" required></select>
+
+<label for="budget">Budget</label>
+
+<select id="budget">
+<option>Need price details</option>
+<option>Below Rs. 50,000</option>
+<option>Rs. 50,000 - 75,000</option>
+<option>Above Rs. 75,000</option>
+</select>
+
+<label for="message">Requirements</label>
+
+<textarea id="message"></textarea>
+
+<button type="submit" class="wa">
+SEND WHATSAPP ENQUIRY
+</button>
+
+</form>
+
+</section>
+
+<section id="contact">
+
+<h2>Visit Our Showroom</h2>
+
+<p>
+Owner: Suhail Hashmi<br>
+
+Near Rehmania Masjid, Dhanaura Road,
+Chandpur, Bijnor, Uttar Pradesh 246725<br>
+
++91 7017190386
+</p>
+
+<a class="btn wa"
+href="https://wa.me/917017190386">
+WhatsApp
+</a>
+
+<a class="btn"
+href="tel:+917017190386">
+Local Call
+</a>
+
+<a class="btn"
+href="sms:+917017190386">
+Local SMS
+</a>
+
+<a class="btn"
+href="https://www.google.com/maps/search/?api=1&amp;query=Rehmania+Masjid+Dhanaura+Road+Chandpur+Bijnor">
+Navigation
+</a>
+
+<iframe
+title="Showroom area"
+loading="lazy"
+src="https://maps.google.com/maps?q=Rehmania%20Masjid%20Dhanaura%20Road%20Chandpur%20Bijnor&amp;output=embed">
+</iframe>
+
+</section>
+
+<footer>
+
+<h3>DEVELOPER SECTION</h3>
+
+<a class="btn"
+href="https://website999delhi.blogspot.com/">
+WEBSITE WALE
+</a>
+
+<a class="btn"
+style="font-size:19px"
+href="https://demohub1q.blogspot.com/">
+DEMO
+</a>
+
+<a class="btn"
+href="https://workfromhome1job.blogspot.com/">
+WORK FROM HOME JOB
+</a>
+
+<p>
+Website development ₹999 ·
+<a href="https://wa.me/919457103214">
+Azad Zee +91 9457103214
+</a>
+</p>
+
+</footer>
+
+<a class="btn wa float"
+href="https://wa.me/917017190386">
+WhatsApp
+</a>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const colours = [
+['Pearl White','#eeeeee'],
+['Midnight Black','#222222'],
+['Rose Pink','#e9a0b7'],
+['Lavender','#b6a0db'],
+['Mint Green','#a2d5bd'],
+['Royal Blue','#284f9c'],
+['Royal Purple','#704292'],
+['Champagne Gold','#c9ad75'],
+['Rose Gold','#c89482'],
+['Sky Blue','#8fc5e6']
+];
+
+for(const [name,hex] of colours){
+
+const card = document.createElement('button');
+
+card.className = 'card';
+card.style.color = 'white';
+
+const swatch = document.createElement('div');
+
+swatch.className = 'swatch';
+swatch.style.background = hex;
+
+card.append(
+swatch,
+document.createTextNode(name)
+);
+
+card.onclick = () => {
+
+$('colour').value = name;
+$('enquiry').scrollIntoView();
+
+};
+
+$('colours').append(card);
+
+$('colour').add(new Option(name,name));
+
+}
+
+let photos = [];
+let current = 0;
+let timer;
+
+let playing = !matchMedia(
+'(prefers-reduced-motion: reduce)'
+).matches;
+
+function show(i){
+
+if(!photos.length)return;
+
+current = (i + photos.length) % photos.length;
+
+$('heroPhoto').src = photos[current];
+
+$('count').textContent =
+(current+1)+' / '+photos.length;
+
+}
+
+function start(){
+
+clearInterval(timer);
+
+if(playing && photos.length>1){
+
+timer = setInterval(
+()=>show(current+1),
+1500
+);
+
+}
+
+$('pause').textContent = playing?'Ⅱ':'▶';
+
+}
+
+$('prev').onclick = ()=>show(current-1);
+
+$('next').onclick = ()=>show(current+1);
+
+$('pause').onclick = ()=>{
+
+playing = !playing;
+start();
+
+};
+
+Promise.all(
+
+Array.from({length:20},(_,i)=>
+
+new Promise(resolve=>{
+
+const img = new Image();
+
+const src =
+'images/scooty-' +
+String(i+1).padStart(2,'0') +
+'.jpg';
+
+const timeout = setTimeout(
+()=>resolve(null),
+8000
+);
+
+img.onload = ()=>{
+
+clearTimeout(timeout);
+resolve(src);
+
+};
+
+img.onerror = ()=>{
+
+clearTimeout(timeout);
+resolve(null);
+
+};
+
+img.src = src;
+
+})
+
+)
+
+).then(results=>{
+
+photos = results.filter(Boolean);
+
+if(!photos.length)return;
+
+$('status').hidden = true;
+$('heroPhoto').hidden = false;
+$('controls').hidden = false;
+$('galleryNote').hidden = true;
+
+for(const src of photos){
+
+const card = document.createElement('article');
+
+card.className = 'card';
+
+const img = document.createElement('img');
+
+img.src = src;
+img.alt = 'Electric scooty';
+img.loading = 'lazy';
+
+const a = document.createElement('a');
+
+a.className = 'btn';
+a.href = 'https://wa.me/917017190386';
+a.textContent = 'ENQUIRE NOW';
+
+card.append(img,a);
+
+$('gallery').append(card);
+
+}
+
+show(0);
+start();
+
+});
+
+$('form').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+const msg = [
+
+'Electric Scooty Enquiry',
+
+'Name: '+$('name').value,
+
+'Phone: '+$('phone').value,
+
+'Colour: '+$('colour').value,
+
+'Budget: '+$('budget').value,
+
+'Requirements: '+$('message').value
+
+].join('\n');
+
+location.href =
+'https://wa.me/917017190386?text=' +
+encodeURIComponent(msg);
+
+});
+
+</script>
+
+</body>
+</html>
