@@ -1,11 +1,2262 @@
-hashmi-electric-vehicle/
-├── index.html
-├── style.css
-├── script.js
-├── config.js
-├── README.md
-├── database.sql
-└── images/
-    ├── scooter-01.webp
-    ├── scooter-02.webp
-    └── ... scooter-25.webp
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#310a40">
+
+<title>Hashmi's Electric Vehicle | Electric Scooter Showroom Chandpur</title>
+
+<meta name="description" content="Discover stylish electric scooters at Hashmi's Electric Vehicle, Dhanaura Road, Chandpur, Uttar Pradesh. Contact Suhail Hashmi for price and availability.">
+
+<style>
+
+:root{
+--purple:#4b105d;
+--deep:#21052e;
+--royal:#741b88;
+--gold:#e9c46a;
+--lightgold:#fff1ba;
+--rose:#e5b1b8;
+--white:#ffffff;
+--glass:rgba(255,255,255,.09);
+}
+
+*{
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:radial-gradient(ellipse at top,#741b88,#21052e 55%,#100219);
+color:white;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button,input,select,textarea{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+button:focus-visible,a:focus-visible{
+outline:3px solid var(--lightgold);
+outline-offset:4px;
+}
+
+.ticker{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+padding:12px 15px;
+background:#190320;
+border-bottom:1px solid var(--gold);
+font-size:12px;
+}
+
+.ticker strong{
+color:var(--gold);
+letter-spacing:1px;
+}
+
+.ownerbar{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+padding:12px 4%;
+background:linear-gradient(90deg,#31083d,#761d77,#31083d);
+border-bottom:1px solid #e9c46a66;
+}
+
+.ownerbar strong{
+color:var(--lightgold);
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:13px 23px;
+margin:4px;
+border:1px solid var(--gold);
+border-radius:30px;
+background:linear-gradient(135deg,#fff1ba,#d5a744,#fff1ba);
+color:#31083d;
+font-size:12px;
+font-weight:bold;
+letter-spacing:.6px;
+box-shadow:0 4px 18px #e9c46a25;
+transition:transform .25s,box-shadow .25s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+box-shadow:0 5px 25px #e9c46a66;
+}
+
+.outline{
+background:transparent;
+color:var(--lightgold);
+}
+
+.wa{
+background:#128c55;
+color:white;
+border-color:#128c55;
+}
+
+.sms{
+background:#315ea5;
+color:white;
+border-color:#315ea5;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:90;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+padding:18px 5%;
+background:rgba(33,5,46,.96);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--gold);
+}
+
+.logo{
+font-family:Georgia,serif;
+font-weight:bold;
+font-size:clamp(22px,3vw,35px);
+color:var(--lightgold);
+}
+
+.logo small{
+display:block;
+font:10px Arial,sans-serif;
+letter-spacing:4px;
+margin-top:7px;
+}
+
+.navlinks{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:18px;
+font-size:13px;
+}
+
+.navlinks a:hover{
+color:var(--gold);
+}
+
+.menu{
+display:none;
+background:transparent;
+color:var(--gold);
+border:1px solid var(--gold);
+border-radius:8px;
+padding:10px 15px;
+font-size:22px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+min-height:560px;
+display:flex;
+align-items:center;
+background:radial-gradient(ellipse at 75% 45%,#a64eac,#4b105d 50%,#21052e);
+border-bottom:2px solid var(--gold);
+}
+
+.hero-inner{
+width:100%;
+max-width:1600px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+padding:60px 7%;
+gap:25px;
+}
+
+.eyebrow{
+color:var(--gold);
+font-size:11px;
+letter-spacing:4px;
+font-weight:bold;
+}
+
+h1,h2,h3{
+font-family:Georgia,serif;
+}
+
+h1{
+font-size:clamp(38px,5.5vw,85px);
+line-height:1.08;
+margin:20px 0;
+}
+
+.goldtext{
+color:var(--lightgold);
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+color:#f2deef;
+}
+
+.hero-visual{
+position:relative;
+min-height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.hero-visual img{
+width:100%;
+max-height:520px;
+object-fit:contain;
+border-radius:22px;
+}
+
+.cinematic{
+animation:cinematic 10s ease both;
+}
+
+@keyframes cinematic{
+from{opacity:.3;transform:scale(.96)}
+to{opacity:1;transform:scale(1.03)}
+}
+
+.hero-placeholder{
+padding:40px 25px;
+text-align:center;
+border:1px solid #e9c46a77;
+border-radius:30px;
+background:var(--glass);
+}
+
+.hero-placeholder h2{
+font-size:32px;
+color:var(--lightgold);
+}
+
+.slider-controls{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+padding:12px;
+background:#21052e;
+}
+
+.slider-controls button{
+width:38px;
+height:38px;
+border-radius:50%;
+border:1px solid var(--gold);
+background:transparent;
+color:var(--gold);
+}
+
+.priceband{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+max-width:1200px;
+margin:25px auto;
+padding:0 20px;
+}
+
+.glass{
+background:var(--glass);
+border:1px solid #e9c46a55;
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 12px 35px #0002;
+}
+
+.stat{
+padding:25px;
+text-align:center;
+}
+
+.stat-number{
+display:block;
+font-family:Georgia,serif;
+font-size:clamp(30px,5vw,55px);
+font-weight:bold;
+color:var(--lightgold);
+margin:12px 0;
+}
+
+section{
+max-width:1500px;
+margin:auto;
+padding:65px 5%;
+scroll-margin-top:110px;
+}
+
+.center{
+text-align:center;
+}
+
+h2{
+font-size:clamp(30px,4vw,52px);
+color:var(--lightgold);
+margin:15px 0;
+}
+
+h3{
+color:var(--lightgold);
+}
+
+p{
+line-height:1.8;
+}
+
+.subtitle{
+max-width:850px;
+margin:0 auto 35px;
+color:#e1cce5;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:20px;
+}
+
+.card{
+overflow:hidden;
+border-radius:18px;
+background:linear-gradient(145deg,#64216e55,#ffffff08);
+border:1px solid #e9c46a66;
+transition:transform .25s,border-color .25s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+}
+
+.card img{
+display:block;
+width:100%;
+aspect-ratio:16/11;
+object-fit:contain;
+background:radial-gradient(ellipse,#9850a3,#31083d);
+}
+
+.card-content{
+padding:20px;
+text-align:center;
+}
+
+.card-content h3{
+font-size:23px;
+margin:5px 0 12px;
+}
+
+.card-content p{
+font-size:14px;
+color:#e5d6e8;
+}
+
+.model-category{
+font-size:10px;
+letter-spacing:2px;
+color:var(--gold);
+}
+
+.benefits{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:15px;
+}
+
+.benefit{
+text-align:center;
+padding:25px 12px;
+}
+
+.benefit span{
+display:block;
+font-size:32px;
+margin-bottom:15px;
+}
+
+.benefit h3{
+font-family:Arial,sans-serif;
+font-size:15px;
+line-height:1.5;
+}
+
+.legal{
+margin-top:25px;
+padding:20px;
+border-left:3px solid var(--gold);
+background:#ffffff0a;
+font-size:13px;
+color:#e5d6e8;
+line-height:1.8;
+}
+
+.formbox{
+max-width:950px;
+margin:auto;
+padding:35px;
+}
+
+.formgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:var(--lightgold);
+margin:12px 0 8px;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+background:#ffffff0d;
+color:white;
+border:1px solid #e9c46a66;
+border-radius:10px;
+}
+
+input::placeholder,textarea::placeholder{
+color:#cdb9d0;
+}
+
+select option{
+background:#31083d;
+color:white;
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid var(--gold);
+}
+
+textarea{
+min-height:120px;
+resize:vertical;
+}
+
+.consent{
+display:flex;
+align-items:flex-start;
+gap:12px;
+font-size:13px;
+font-weight:normal;
+line-height:1.7;
+margin-top:20px;
+}
+
+.consent input{
+width:18px;
+height:18px;
+flex-shrink:0;
+accent-color:var(--gold);
+}
+
+.submit{
+width:100%;
+margin:20px 0 0;
+padding:18px;
+}
+
+.contactgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.contactcard{
+padding:30px 20px;
+text-align:center;
+}
+
+.contactcard h3{
+font-size:24px;
+}
+
+.mapbox{
+margin-top:25px;
+padding:20px;
+}
+
+iframe{
+width:100%;
+height:380px;
+border:0;
+border-radius:15px;
+}
+
+.footer-gallery{
+text-align:center;
+padding:35px 5%;
+background:linear-gradient(120deg,#31083d,#741b88,#31083d);
+border-top:1px solid var(--gold);
+}
+
+.footer-gallery img{
+width:100%;
+max-width:1000px;
+height:clamp(220px,35vw,450px);
+object-fit:contain;
+border-radius:20px;
+}
+
+footer{
+background:#190320;
+border-top:2px solid var(--gold);
+padding:50px 5% 100px;
+}
+
+.footergrid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:30px;
+}
+
+.footerlinks a{
+display:block;
+padding:7px 0;
+color:#ead8ed;
+}
+
+.developer{
+text-align:center;
+margin:35px auto 0;
+padding:25px 10px;
+border-top:1px solid #e9c46a55;
+}
+
+.copyright{
+text-align:center;
+font-size:12px;
+color:#d5bddb;
+}
+
+.floating{
+position:fixed;
+bottom:18px;
+right:18px;
+display:flex;
+flex-direction:column;
+gap:8px;
+z-index:100;
+}
+
+.floating a{
+background:#128c55;
+color:white;
+padding:12px 18px;
+border-radius:30px;
+font-size:12px;
+font-weight:bold;
+box-shadow:0 5px 20px #0005;
+}
+
+.note{
+font-size:12px;
+color:#d5bddb;
+line-height:1.7;
+}
+
+[hidden]{
+display:none!important;
+}
+
+@media(max-width:1000px){
+
+.menu{
+display:block;
+}
+
+.navlinks{
+display:none;
+position:absolute;
+top:100%;
+left:0;
+right:0;
+background:#31083d;
+padding:25px;
+border-bottom:1px solid var(--gold);
+}
+
+.navlinks.open{
+display:flex;
+flex-direction:column;
+align-items:stretch;
+}
+
+.hero-inner{
+grid-template-columns:1fr;
+text-align:center;
+padding:40px 5%;
+}
+
+.hero{
+min-height:0;
+}
+
+.grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.benefits{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+}
+
+@media(max-width:650px){
+
+.ticker{
+font-size:10px;
+gap:8px;
+}
+
+.ownerbar{
+font-size:12px;
+gap:8px;
+}
+
+nav{
+padding:15px;
+}
+
+.logo{
+font-size:22px;
+}
+
+.hero-visual{
+min-height:180px;
+}
+
+.grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.card-content{
+padding:15px 8px;
+}
+
+.card-content h3{
+font-size:20px;
+}
+
+.card .btn{
+padding:11px 12px;
+font-size:10px;
+}
+
+.benefits{
+grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.formgrid,.contactgrid,.footergrid{
+grid-template-columns:1fr;
+}
+
+.formbox{
+padding:20px;
+}
+
+section{
+padding:40px 15px;
+}
+
+.priceband{
+gap:10px;
+padding:0 12px;
+}
+
+.stat{
+padding:20px 10px;
+font-size:12px;
+}
+
+iframe{
+height:280px;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+html{
+scroll-behavior:auto;
+}
+
+*,*::before,*::after{
+animation:none!important;
+transition:none!important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LIVE CHANDPUR INFORMATION -->
+
+<div class="ticker">
+
+<strong>📍 CHANDPUR VISION</strong>
+
+<span>Chandpur, Uttar Pradesh, India</span>
+
+<span id="liveDate">Loading date...</span>
+
+<span id="liveTime">Loading time...</span>
+
+<span id="weather">Loading weather...</span>
+
+</div>
+
+<!-- OWNER AND CONTACT HEADER -->
+
+<div class="ownerbar">
+
+<strong>OWNER: SUHAIL HASHMI</strong>
+
+<a href="tel:+917017190386">
+☎ +91 7017190386
+</a>
+
+<a href="tel:+919837183350">
+☎ +91 9837183350
+</a>
+
+<a class="btn offerLink"
+target="_blank"
+rel="noopener">
+WEBSITE OFFER ↗
+</a>
+
+</div>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a class="logo" href="#home">
+
+HASHMI'S ELECTRIC VEHICLE
+
+<small>PREMIUM ELECTRIC MOBILITY</small>
+
+</a>
+
+<button class="menu"
+id="menuButton"
+aria-label="Open navigation"
+aria-expanded="false">
+
+☰
+
+</button>
+
+<div class="navlinks" id="navlinks">
+
+<a href="#home">Home</a>
+
+<a href="#collection">Electric Scooters</a>
+
+<a href="#benefits">Our Benefits</a>
+
+<a href="#about">About Us</a>
+
+<a href="#contact">Contact</a>
+
+<a class="btn" href="#inquiry">INQUIRY NOW</a>
+
+</div>
+
+</nav>
+
+<!-- CINEMATIC HERO -->
+
+<header class="hero" id="home">
+
+<div class="hero-inner">
+
+<div>
+
+<div class="eyebrow">
+A NEW ERA OF ELECTRIC MOBILITY
+</div>
+
+<h1>
+
+THE FUTURE OF
+
+<span class="goldtext">
+ELECTRIC MOBILITY
+</span>
+
+</h1>
+
+<p>
+
+Experience a Smarter, Cleaner and More Stylish Way to Ride.
+
+</p>
+
+<a class="btn" href="#collection">
+EXPLORE SCOOTERS →
+</a>
+
+<a class="btn outline" href="#inquiry">
+INQUIRY NOW
+</a>
+
+</div>
+
+<div class="hero-visual">
+
+<img id="heroImage"
+alt="Premium electric scooter concept"
+hidden>
+
+<div class="hero-placeholder"
+id="heroPlaceholder">
+
+<div class="eyebrow">
+DISCOVER YOUR NEXT RIDE
+</div>
+
+<h2>Style Meets Electric Mobility</h2>
+
+<p>
+Contact our showroom for available scooter designs and photographs.
+</p>
+
+<a class="btn wa"
+href="https://wa.me/917017190386">
+VIEW AVAILABLE SCOOTERS
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<div class="slider-controls" id="heroControls" hidden>
+
+<button id="heroPrev" aria-label="Previous image">❮</button>
+
+<span id="heroCount"></span>
+
+<button id="heroNext" aria-label="Next image">❯</button>
+
+<button id="heroPause" aria-label="Pause or play">Ⅱ</button>
+
+</div>
+
+<!-- PRICE AND VISITOR COUNTER -->
+
+<div class="priceband">
+
+<div class="glass stat">
+
+Electric Scooters Starting From
+
+<span class="stat-number">₹10,000</span>
+
+Budget Range<br>
+
+₹10,000 – ₹1,00,000
+
+<p class="note">
+Confirm current prices and availability with the showroom.
+</p>
+
+</div>
+
+<div class="glass stat">
+
+WEBSITE VISITORS
+
+<span class="stat-number" id="visitorCount">70,711</span>
+
+<span id="visitorStatus" class="note">
+Provided starting figure — live analytics not connected.
+</span>
+
+</div>
+
+</div>
+
+<!-- SCOOTER COLLECTION -->
+
+<section id="collection">
+
+<div class="center">
+
+<div class="eyebrow">
+THE SIGNATURE COLLECTION
+</div>
+
+<h2>Our Electric Scooter Collection</h2>
+
+<p class="subtitle">
+Explore elegant electric scooter design concepts.
+Contact our showroom to confirm available models,
+certified specifications and prices.
+</p>
+
+</div>
+
+<div class="grid" id="productGrid"></div>
+
+<p class="center note" id="galleryNotice">
+Contact us for actual showroom photographs.
+Design concepts are not confirmed inventory.
+</p>
+
+</section>
+
+<!-- BENEFITS -->
+
+<section id="benefits">
+
+<div class="center">
+
+<div class="eyebrow">
+SMARTER EVERYDAY TRANSPORTATION
+</div>
+
+<h2>WHY CHOOSE ELECTRIC SCOOTERS?</h2>
+
+<p class="subtitle">
+
+Electric scooters offer a modern and convenient way to travel.
+Enjoy smooth rides, easy charging and reduced dependence on petrol.
+They are designed for everyday transportation while helping reduce local air pollution.
+
+</p>
+
+</div>
+
+<div class="benefits" id="benefitGrid"></div>
+
+<div class="legal">
+
+<strong>Important Legal Information</strong>
+
+<br>
+
+Registration, insurance, driving licence and other requirements depend on the vehicle's certified specifications and applicable Indian transport regulations.
+
+Charging, maintenance and running costs vary by model and usage.
+
+</div>
+
+</section>
+
+<!-- ABOUT US -->
+
+<section id="about">
+
+<div class="glass center" style="padding:35px 20px">
+
+<div class="eyebrow">
+WELCOME TO OUR SHOWROOM
+</div>
+
+<h2>About Hashmi's Electric Vehicle</h2>
+
+<p class="subtitle">
+
+Hashmi's Electric Vehicle is a destination for customers exploring modern electric scooter options in Chandpur, Uttar Pradesh.
+
+Our aim is to help customers discover suitable electric mobility solutions based on their personal preferences, daily transportation needs and budget.
+
+</p>
+
+<h3>Owner: Suhail Hashmi</h3>
+
+<a class="btn" href="#contact">
+CONTACT OUR SHOWROOM
+</a>
+
+</div>
+
+</section>
+
+<!-- INQUIRY FORM -->
+
+<section id="inquiry">
+
+<div class="center">
+
+<div class="eyebrow">
+YOUR NEXT ELECTRIC JOURNEY
+</div>
+
+<h2>FIND YOUR PERFECT ELECTRIC SCOOTER</h2>
+
+<p class="subtitle">
+Tell us your preferences and connect directly with our showroom.
+</p>
+
+</div>
+
+<div class="glass formbox">
+
+<form id="inquiryForm">
+
+<div class="formgrid">
+
+<div>
+
+<label for="fullName">FULL NAME *</label>
+
+<input id="fullName"
+autocomplete="name"
+placeholder="Enter your full name"
+required>
+
+</div>
+
+<div>
+
+<label for="mobile">MOBILE NUMBER *</label>
+
+<input id="mobile"
+type="tel"
+autocomplete="tel"
+pattern="[+]?[0-9 ()-]{10,18}"
+placeholder="Enter your mobile number"
+required>
+
+</div>
+
+<div>
+
+<label for="budget">YOUR BUDGET *</label>
+
+<select id="budget" required>
+
+<option value="">Select budget</option>
+
+<option>₹10,000 – ₹20,000</option>
+<option>₹20,000 – ₹30,000</option>
+<option>₹30,000 – ₹40,000</option>
+<option>₹40,000 – ₹50,000</option>
+<option>₹50,000 – ₹60,000</option>
+<option>₹60,000 – ₹70,000</option>
+<option>₹70,000 – ₹80,000</option>
+<option>₹80,000 – ₹90,000</option>
+<option>₹90,000 – ₹1,00,000</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="rider">WHO WILL USE THE SCOOTER? *</label>
+
+<select id="rider" required>
+
+<option value="">Select rider</option>
+
+<option>Female Rider</option>
+
+<option>Male Rider</option>
+
+<option>Family Use</option>
+
+<option>
+Children / Young Riders (subject to age and road-use regulations)
+</option>
+
+<option>Personal Local Use</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="type">PREFERRED SCOOTER TYPE *</label>
+
+<select id="type" required>
+
+<option value="">Select scooter type</option>
+
+<option>Premium</option>
+
+<option>Stylish</option>
+
+<option>Lightweight</option>
+
+<option>Family</option>
+
+<option>Budget Friendly</option>
+
+<option>Modern Design</option>
+
+<option>Retro Style</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="colour">PREFERRED COLOUR</label>
+
+<select id="colour">
+
+<option>Any Colour</option>
+
+<option>Rose Pink</option>
+
+<option>Royal Purple</option>
+
+<option>Lavender</option>
+
+<option>Champagne Gold</option>
+
+<option>Mint Green</option>
+
+<option>Pearl White</option>
+
+<option>Royal Blue</option>
+
+<option>Midnight Black</option>
+
+<option>Baby Pink</option>
+
+<option>Silver Grey</option>
+
+<option>Cherry Red</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="model">PREFERRED DESIGN CONCEPT</label>
+
+<select id="model">
+
+<option>Any Available Model</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="recipient">SEND INQUIRY TO</label>
+
+<select id="recipient">
+
+<option value="917017190386">
++91 7017190386
+</option>
+
+<option value="919837183350">
++91 9837183350
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<label for="message">YOUR MESSAGE</label>
+
+<textarea id="message"
+placeholder="Tell us your requirements"></textarea>
+
+<label class="consent">
+
+<input type="checkbox" id="consent" required>
+
+<span>
+
+I consent to sharing my name, phone number and selected preferences with Hashmi's Electric Vehicle through WhatsApp for this inquiry.
+
+</span>
+
+</label>
+
+<p class="note">
+
+Privacy Notice: This form prepares a WhatsApp message.
+Your details are not stored by this website.
+You can review the message before sending it through WhatsApp.
+WhatsApp's own privacy terms apply.
+
+</p>
+
+<button type="submit" class="btn submit">
+
+SUBMIT MY INQUIRY →
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- CONTACT INFORMATION -->
+
+<section id="contact">
+
+<div class="center">
+
+<div class="eyebrow">
+WE ARE HERE TO HELP
+</div>
+
+<h2>Contact Our Showroom</h2>
+
+<p>Owner: Suhail Hashmi</p>
+
+</div>
+
+<div class="contactgrid">
+
+<div class="glass contactcard">
+
+<h3>+91 7017190386</h3>
+
+<a class="btn"
+href="tel:+917017190386">
+☎ CALL NOW
+</a>
+
+<a class="btn sms"
+href="sms:+917017190386">
+SEND SMS
+</a>
+
+<a class="btn wa"
+href="https://wa.me/917017190386">
+WHATSAPP
+</a>
+
+</div>
+
+<div class="glass contactcard">
+
+<h3>+91 9837183350</h3>
+
+<a class="btn"
+href="tel:+919837183350">
+☎ CALL NOW
+</a>
+
+<a class="btn sms"
+href="sms:+919837183350">
+SEND SMS
+</a>
+
+<a class="btn wa"
+href="https://wa.me/919837183350">
+WHATSAPP
+</a>
+
+</div>
+
+</div>
+
+<div class="glass mapbox center">
+
+<h2>Our Showroom Location</h2>
+
+<p>
+
+Near Rehmania Masjid, Dhanaura Road,<br>
+
+Chandpur, Uttar Pradesh, India.
+
+</p>
+
+<iframe
+title="Showroom address area on Google Maps"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"
+src="https://maps.google.com/maps?q=Near%20Rehmania%20Masjid%20Dhanaura%20Road%20Chandpur%20Uttar%20Pradesh%20India&amp;output=embed"
+allowfullscreen>
+</iframe>
+
+<a class="btn"
+href="https://www.google.com/maps/dir/?api=1&amp;destination=Near+Rehmania+Masjid+Dhanaura+Road+Chandpur+Uttar+Pradesh+India"
+target="_blank"
+rel="noopener">
+
+GET DIRECTIONS →
+
+</a>
+
+<a class="btn outline"
+href="https://www.google.com/maps/search/?api=1&amp;query=Near+Rehmania+Masjid+Dhanaura+Road+Chandpur+Uttar+Pradesh+India"
+target="_blank"
+rel="noopener">
+
+OPEN GOOGLE MAPS
+
+</a>
+
+<p class="note">
+Map displays the supplied address area.
+Please confirm the exact showroom entrance by phone.
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER IMAGE SLIDER -->
+
+<div class="footer-gallery">
+
+<div class="eyebrow">
+EXPLORE ELECTRIC MOBILITY
+</div>
+
+<h2>Discover More Electric Scooters</h2>
+
+<img id="footerImage"
+alt="Electric scooter design gallery"
+hidden>
+
+<p id="footerPlaceholder">
+Contact our showroom to explore available scooter photographs.
+</p>
+
+<div class="slider-controls"
+id="footerControls" hidden>
+
+<button id="footerPrev" aria-label="Previous image">❮</button>
+
+<span id="footerCount"></span>
+
+<button id="footerNext" aria-label="Next image">❯</button>
+
+<button id="footerPause" aria-label="Pause or play">Ⅱ</button>
+
+</div>
+
+<a class="btn" href="#inquiry">
+INQUIRY NOW
+</a>
+
+</div>
+
+<!-- PREMIUM FOOTER -->
+
+<footer>
+
+<div class="footergrid">
+
+<div>
+
+<div class="logo">
+HASHMI'S ELECTRIC VEHICLE
+</div>
+
+<h3>Owner: Suhail Hashmi</h3>
+
+<p>
+
+Near Rehmania Masjid,<br>
+
+Dhanaura Road, Chandpur,<br>
+
+Uttar Pradesh, India.
+
+</p>
+
+</div>
+
+<div class="footerlinks">
+
+<h3>Quick Links</h3>
+
+<a href="#home">Home</a>
+
+<a href="#collection">Electric Scooters</a>
+
+<a href="#benefits">Our Benefits</a>
+
+<a href="#about">About Us</a>
+
+<a href="#contact">Contact</a>
+
+<a href="#inquiry">Inquiry Now</a>
+
+</div>
+
+<div>
+
+<h3>Contact Us</h3>
+
+<p>
+
+<a href="tel:+917017190386">
++91 7017190386
+</a>
+
+<br>
+
+<a href="tel:+919837183350">
++91 9837183350
+</a>
+
+</p>
+
+<a class="btn wa"
+href="https://wa.me/917017190386">
+WHATSAPP
+</a>
+
+</div>
+
+</div>
+
+<div class="developer">
+
+<p>Website Designed &amp; Developed By</p>
+
+<a class="btn offerLink"
+style="font-size:20px"
+target="_blank"
+rel="noopener">
+
+WEBSITE OFFER ↗
+
+</a>
+
+<br>
+
+<a class="btn outline offerLink"
+target="_blank"
+rel="noopener">
+
+VISIT DEVELOPER WEBSITE
+
+</a>
+
+</div>
+
+<p class="copyright">
+
+© <span id="year"></span>
+Hashmi's Electric Vehicle.
+All Rights Reserved.
+
+<br>
+
+A Modern Destination for Stylish Electric Scooters.
+
+</p>
+
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTONS -->
+
+<div class="floating">
+
+<a href="https://wa.me/917017190386"
+aria-label="WhatsApp first contact number">
+
+☏ WhatsApp 1
+
+</a>
+
+<a href="https://wa.me/919837183350"
+aria-label="WhatsApp second contact number">
+
+☏ WhatsApp 2
+
+</a>
+
+</div>
+
+<script>
+
+"use strict";
+
+/* =================================
+   WEBSITE CONFIGURATION
+================================= */
+
+const CONFIG = {
+
+developerURL:
+"https://azadzeee.github.io/im-azad-zee/?utm_source=chatgpt.com",
+
+visitorEndpoint:"",
+
+initialVisitorCount:70711,
+
+imageFolder:"images/",
+
+imageCount:25,
+
+heroSpeed:10000,
+
+footerSpeed:10000
+
+};
+
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll(".offerLink").forEach(link=>{
+
+link.href=CONFIG.developerURL;
+
+});
+
+$("year").textContent=new Date().getFullYear();
+
+
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
+$("menuButton").onclick=()=>{
+
+const open=$("navlinks").classList.toggle("open");
+
+$("menuButton").setAttribute("aria-expanded",String(open));
+
+};
+
+document.querySelectorAll(".navlinks a").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+$("navlinks").classList.remove("open");
+
+$("menuButton").setAttribute("aria-expanded","false");
+
+});
+
+});
+
+
+/* =================================
+   LIVE INDIAN DATE AND TIME
+================================= */
+
+function updateClock(){
+
+const now=new Date();
+
+$("liveDate").textContent=
+
+"📅 "+new Intl.DateTimeFormat("en-IN",{
+
+timeZone:"Asia/Kolkata",
+
+weekday:"short",
+
+day:"2-digit",
+
+month:"short",
+
+year:"numeric"
+
+}).format(now);
+
+$("liveTime").textContent=
+
+"🕒 "+new Intl.DateTimeFormat("en-IN",{
+
+timeZone:"Asia/Kolkata",
+
+hour:"2-digit",
+
+minute:"2-digit",
+
+second:"2-digit",
+
+hour12:true
+
+}).format(now)+" IST";
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);
+
+
+/* =================================
+   GENUINE OPEN-METEO WEATHER
+================================= */
+
+function weatherDescription(code){
+
+if(code===0)return "☀️ Clear Sky";
+
+if(code===1)return "🌤️ Mainly Clear";
+
+if(code===2)return "⛅ Partly Cloudy";
+
+if(code===3)return "☁️ Overcast";
+
+if([45,48].includes(code))return "🌫️ Fog";
+
+if(code>=51&&code<=57)return "🌦️ Drizzle";
+
+if(code>=61&&code<=67)return "🌧️ Rain";
+
+if(code>=71&&code<=77)return "❄️ Snow";
+
+if(code>=80&&code<=82)return "🌧️ Rain Showers";
+
+if(code>=95)return "⛈️ Thunderstorm";
+
+return "Weather Conditions";
+
+}
+
+async function updateWeather(){
+
+try{
+
+const geoResponse=await fetch(
+
+"https://geocoding-api.open-meteo.com/v1/search?name=Chandpur&count=20&language=en&format=json&countryCode=IN",
+
+{signal:AbortSignal.timeout(10000)}
+
+);
+
+if(!geoResponse.ok)throw new Error("Location unavailable");
+
+const geo=await geoResponse.json();
+
+const matches=(geo.results||[]).filter(item=>
+
+item.admin1==="Uttar Pradesh" &&
+
+/bijnor/i.test([item.admin2,item.admin3,item.admin4].join(" "))
+
+);
+
+const location=matches[0];
+
+if(!location)throw new Error("Chandpur location not verified");
+
+const url=
+
+"https://api.open-meteo.com/v1/forecast?latitude="+
+
+location.latitude+
+
+"&longitude="+location.longitude+
+
+"&current=temperature_2m,weather_code&timezone=Asia%2FKolkata";
+
+const response=await fetch(url,{
+
+signal:AbortSignal.timeout(10000)
+
+});
+
+if(!response.ok)throw new Error("Weather unavailable");
+
+const data=await response.json();
+
+const temperature=data.current?.temperature_2m;
+
+const code=data.current?.weather_code;
+
+if(!Number.isFinite(temperature)||!Number.isFinite(code)){
+
+throw new Error("Invalid weather response");
+
+}
+
+$("weather").textContent=
+
+weatherDescription(code)+" | "+
+
+Math.round(temperature)+"°C";
+
+}catch(error){
+
+$("weather").textContent="Weather temporarily unavailable";
+
+}
+
+}
+
+updateWeather();
+
+setInterval(updateWeather,600000);
+
+
+/* =================================
+   BENEFIT CARDS
+================================= */
+
+const benefits=[
+
+["🌿","Eco-Friendly Mobility"],
+
+["⚡","No Petrol Required"],
+
+["💰","Lower Running Costs"],
+
+["🔇","Quiet and Smooth Riding"],
+
+["🛵","Easy Daily Transportation"],
+
+["✨","Modern and Stylish Designs"],
+
+["🔌","Convenient Home Charging"],
+
+["🔧","Reduced Maintenance Requirements"],
+
+["📍","Ideal for Local Transportation"],
+
+["🌍","A Cleaner Future"]
+
+];
+
+benefits.forEach(([icon,title])=>{
+
+const card=document.createElement("article");
+
+card.className="glass benefit";
+
+const symbol=document.createElement("span");
+
+symbol.textContent=icon;
+
+const heading=document.createElement("h3");
+
+heading.textContent=title;
+
+card.append(symbol,heading);
+
+$("benefitGrid").appendChild(card);
+
+});
+
+
+/* =================================
+   25 ELECTRIC SCOOTER CONCEPTS
+================================= */
+
+const modelTypes=[
+
+["Premium","Elegant luxury-inspired styling."],
+
+["Urban","Contemporary design for city mobility."],
+
+["Stylish","A refined and expressive design concept."],
+
+["Family","A design focused on everyday practicality."],
+
+["Compact","Compact styling for local transportation."],
+
+["Futuristic","A modern futuristic design concept."],
+
+["Lightweight","Explore compact, lightweight-style designs."],
+
+["Retro Style","Classic-inspired electric scooter styling."],
+
+["Premium","Sophisticated contemporary appearance."],
+
+["Stylish","Elegant pastel-inspired styling."],
+
+["Urban","Modern urban design concept."],
+
+["Family","Practical everyday design inspiration."],
+
+["Compact","Minimalist electric scooter styling."],
+
+["Retro Style","Timeless curves and classic styling."],
+
+["Futuristic","Bold next-generation design inspiration."],
+
+["Premium","Luxury-inspired exterior design."],
+
+["Stylish","Expressive colour and elegant details."],
+
+["Urban","Contemporary commuter styling."],
+
+["Family","Comfort-oriented design inspiration."],
+
+["Lightweight","Simple and compact styling."],
+
+["Retro Style","Vintage-inspired modern electric styling."],
+
+["Premium","Refined premium design concept."],
+
+["Futuristic","Progressive electric mobility styling."],
+
+["Stylish","Modern and elegant visual design."],
+
+["Compact","Everyday electric mobility design concept."]
+
+];
+
+const models=Array.from({
+
+length:CONFIG.imageCount
+
+},(_,i)=>{
+
+const number=String(i+1).padStart(2,"0");
+
+return {
+
+name:"Model "+number,
+
+type:modelTypes[i][0],
+
+description:modelTypes[i][1],
+
+image:CONFIG.imageFolder+"scooter-"+number+".webp"
+
+};
+
+});
+
+models.forEach(model=>{
+
+$("model").add(new Option(model.name,model.name));
+
+});
+
+
+/* =================================
+   IMAGE VALIDATION
+================================= */
+
+function checkImage(model){
+
+return new Promise(resolve=>{
+
+const img=new Image();
+
+const timeout=setTimeout(()=>{
+
+resolve(null);
+
+},8000);
+
+img.onload=()=>{
+
+clearTimeout(timeout);
+
+resolve(model);
+
+};
+
+img.onerror=()=>{
+
+clearTimeout(timeout);
+
+resolve(null);
+
+};
+
+img.src=model.image;
+
+});
+
+}
+
+
+/* =================================
+   PRODUCT GALLERY
+================================= */
+
+function renderProducts(availableModels){
+
+availableModels.forEach(model=>{
+
+const card=document.createElement("article");
+
+card.className="card";
+
+const image=document.createElement("img");
+
+image.src=model.image;
+
+image.alt=model.name+" electric scooter design concept";
+
+image.loading="lazy";
+
+const content=document.createElement("div");
+
+content.className="card-content";
+
+const category=document.createElement("div");
+
+category.className="model-category";
+
+category.textContent=model.type.toUpperCase();
+
+const title=document.createElement("h3");
+
+title.textContent=model.name;
+
+const description=document.createElement("p");
+
+description.textContent=model.description;
+
+const button=document.createElement("button");
+
+button.type="button";
+
+button.className="btn";
+
+button.textContent="INQUIRY NOW";
+
+button.onclick=()=>{
+
+$("model").value=model.name;
+
+const types=Array.from($("type").options).map(o=>o.value);
+
+if(types.includes(model.type)){
+
+$("type").value=model.type;
+
+}
+
+$("inquiry").scrollIntoView({behavior:"smooth"});
+
+};
+
+content.append(category,title,description,button);
+
+card.append(image,content);
+
+$("productGrid").appendChild(card);
+
+});
+
+}
+
+
+/* =================================
+   AUTOMATIC IMAGE SLIDERS
+================================= */
+
+function createSlider(prefix,items,speed,startIndex){
+
+if(!items.length)return;
+
+let current=startIndex%items.length;
+
+let timer=null;
+
+let playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const image=$(prefix+"Image");
+
+const count=$(prefix+"Count");
+
+const pause=$(prefix+"Pause");
+
+$(prefix+"Placeholder").hidden=true;
+
+$(prefix+"Controls").hidden=false;
+
+image.hidden=false;
+
+function show(index){
+
+current=(index+items.length)%items.length;
+
+image.classList.remove("cinematic");
+
+image.src=items[current].image;
+
+image.alt=items[current].name+" electric scooter design concept";
+
+void image.offsetWidth;
+
+image.classList.add("cinematic");
+
+count.textContent=(current+1)+" / "+items.length;
+
+}
+
+function start(){
+
+clearInterval(timer);
+
+if(playing&&items.length>1){
+
+timer=setInterval(()=>{
+
+show(current+1);
+
+},speed);
+
+}
+
+pause.textContent=playing?"Ⅱ":"▶";
+
+}
+
+$(prefix+"Prev").onclick=()=>{
+
+show(current-1);
+
+start();
+
+};
+
+$(prefix+"Next").onclick=()=>{
+
+show(current+1);
+
+start();
+
+};
+
+pause.onclick=()=>{
+
+playing=!playing;
+
+start();
+
+};
+
+show(current);
+
+start();
+
+}
+
+async function loadScooters(){
+
+const results=await Promise.all(
+
+models.map(checkImage)
+
+);
+
+const available=results.filter(Boolean);
+
+if(!available.length)return;
+
+renderProducts(available);
+
+$("galleryNotice").textContent=
+
+available.length+
+
+" illustrative scooter designs. Confirm actual stock with the showroom.";
+
+createSlider(
+
+"hero",
+
+available.slice(0,10),
+
+CONFIG.heroSpeed,
+
+0
+
+);
+
+createSlider(
+
+"footer",
+
+available,
+
+CONFIG.footerSpeed,
+
+5
+
+);
+
+}
+
+loadScooters();
+
+
+/* =================================
+   WHATSAPP INQUIRY
+================================= */
+
+$("inquiryForm").addEventListener("submit",event=>{
+
+event.preventDefault();
+
+if(!$("consent").checked)return;
+
+const recipient=$("recipient").value;
+
+if(!["917017190386","919837183350"].includes(recipient))return;
+
+const message=[
+
+"HASHMI'S ELECTRIC VEHICLE",
+
+"NEW ELECTRIC SCOOTER INQUIRY",
+
+"",
+
+"Full Name: "+$("fullName").value.trim(),
+
+"Mobile Number: "+$("mobile").value.trim(),
+
+"Budget: "+$("budget").value,
+
+"Rider: "+$("rider").value,
+
+"Scooter Type: "+$("type").value,
+
+"Preferred Colour: "+$("colour").value,
+
+"Preferred Design: "+$("model").value,
+
+"Message: "+$("message").value.trim(),
+
+"",
+
+"Please share available scooter models, certified specifications and current prices."
+
+].join("\n");
+
+window.location.href=
+
+"https://wa.me/"+recipient+
+
+"?text="+encodeURIComponent(message);
+
+});
+
+
+/* =================================
+   REAL VISITOR COUNTER
+   Configure a secure backend endpoint.
+   No fake automatic visitor increments.
+================================= */
+
+async function loadVisitorCount(){
+
+$("visitorCount").textContent=
+
+CONFIG.initialVisitorCount.toLocaleString("en-IN");
+
+if(!CONFIG.visitorEndpoint)return;
+
+try{
+
+let visitorId=localStorage.getItem("hashmiVisitorId");
+
+if(!visitorId){
+
+visitorId=crypto.randomUUID();
+
+localStorage.setItem("hashmiVisitorId",visitorId);
+
+}
+
+const response=await fetch(CONFIG.visitorEndpoint,{
+
+method:"POST",
+
+headers:{
+
+"Content-Type":"application/json"
+
+},
+
+body:JSON.stringify({
+
+visitorId:visitorId
+
+}),
+
+signal:AbortSignal.timeout(10000)
+
+});
+
+if(!response.ok)throw new Error("Counter unavailable");
+
+const data=await response.json();
+
+if(!Number.isSafeInteger(data.count)||data.count<0){
+
+throw new Error("Invalid visitor count");
+
+}
+
+$("visitorCount").textContent=
+
+data.count.toLocaleString("en-IN");
+
+$("visitorStatus").textContent=
+
+"Recorded unique browser visitors";
+
+}catch(error){
+
+$("visitorStatus").textContent=
+
+"Live visitor analytics temporarily unavailable";
+
+}
+
+}
+
+loadVisitorCount();
+
+</script>
+
+</body>
+</html>
